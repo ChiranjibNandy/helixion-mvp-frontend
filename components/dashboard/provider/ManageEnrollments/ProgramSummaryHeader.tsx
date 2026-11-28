@@ -1,4 +1,4 @@
-import { AlertTriangle, CalendarClock, ImageIcon, Lock } from 'lucide-react';
+import { AlertTriangle, CalendarClock, ImageIcon } from 'lucide-react';
 import { DraftProgram } from '@/types';
 import { Button } from '@/components/ui/button';
 import { formatDate } from './utils';
@@ -10,9 +10,7 @@ interface ProgramSummaryHeaderProps {
   confirmedCount: number;
   cancelledCount: number;
   isCancelled: boolean;
-  isFrozen: boolean;
   onCancelProgram: () => void;
-  onFreezeEnrollments: () => void;
 }
 
 const daysToGo = (startDate: string): number | null => {
@@ -29,9 +27,7 @@ export default function ProgramSummaryHeader({
   confirmedCount,
   cancelledCount,
   isCancelled,
-  isFrozen,
   onCancelProgram,
-  onFreezeEnrollments,
 }: ProgramSummaryHeaderProps) {
   const days = daysToGo(program.startDate);
 
@@ -69,13 +65,11 @@ export default function ProgramSummaryHeader({
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-2 text-xs">
           {!isCancelled && (
-            <span className={`inline-flex items-center px-2 py-1 rounded-full font-medium border ${
-              isFrozen ? 'bg-bgButton text-textSecondary border-borderCard' : 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
-            }`}>
-              {isFrozen ? 'Enrolments Closed' : 'Enrolments Open'}
+            <span className="inline-flex items-center px-2 py-1 rounded-full font-medium border bg-emerald-500/15 text-emerald-400 border-emerald-500/30">
+              Enrolments Open
             </span>
           )}
-          {!isCancelled && !isFrozen && days !== null && days >= 0 && (
+          {!isCancelled && days !== null && days >= 0 && (
             <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full font-medium bg-bgButton text-textSecondary border border-borderCard">
               <CalendarClock size={12} /> {days === 0 ? 'Starts today' : `${days} day${days === 1 ? '' : 's'} to go`}
             </span>
@@ -84,25 +78,14 @@ export default function ProgramSummaryHeader({
 
         {!isCancelled && (
           <div className="flex items-center gap-2">
-            {!isFrozen && (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={onCancelProgram}
-                className="text-red-400 border-red-500/30 bg-transparent hover:bg-red-500/10"
-              >
-                <AlertTriangle size={13} /> Cancel Program
-              </Button>
-            )}
-            {!isFrozen && (
-              <Button
-                size="sm"
-                onClick={onFreezeEnrollments}
-                className="bg-primary hover:bg-primaryDark text-white"
-              >
-                <Lock size={13} /> Close &amp; Freeze Enrolments
-              </Button>
-            )}
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={onCancelProgram}
+              className="text-red-400 border-red-500/30 bg-transparent hover:bg-red-500/10"
+            >
+              <AlertTriangle size={13} /> Cancel Program
+            </Button>
           </div>
         )}
       </div>

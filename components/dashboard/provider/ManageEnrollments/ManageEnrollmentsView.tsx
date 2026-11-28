@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { ChevronLeft } from 'lucide-react';
+import { t } from '@/lib/i18n';
 import { providerService, EnrollmentCancellationReason } from '@/services/provider.service';
 import CancelProgramModal from '@/components/dashboard/provider/CancelProgramModal';
 import ProgramSummaryHeader from './ProgramSummaryHeader';
@@ -11,7 +12,6 @@ import TabBar, { TabKey } from './TabBar';
 import EnrollmentsTable from './EnrollmentsTable';
 import ProgramDetailsPanel from './ProgramDetailsPanel';
 import DocumentsPanel from './DocumentsPanel';
-import FreezeEnrollmentsModal from './FreezeEnrollmentsModal';
 import { exportEnrollmentsToCsv } from './exportCsv';
 import { useManagedEnrollments } from './useManagedEnrollments';
 import { countActiveEnrollments, countByDisplayStatus } from './utils';
@@ -30,7 +30,6 @@ interface ManageEnrollmentsViewProps {
 export default function ManageEnrollmentsView({ programId, onBack }: ManageEnrollmentsViewProps) {
   const { program, enrollments, loading, reload } = useManagedEnrollments(programId);
   const [cancelProgramOpen, setCancelProgramOpen] = useState(false);
-  const [freezeOpen, setFreezeOpen] = useState(false);
   const [tab, setTab] = useState<TabKey>('enrolments');
 
   const activeCount = countActiveEnrollments(enrollments);
@@ -38,35 +37,28 @@ export default function ManageEnrollmentsView({ programId, onBack }: ManageEnrol
   const belowMinimum = program?.minParticipants != null && activeCount < program.minParticipants;
   const overEnrolled = program?.maxParticipants != null && activeCount > program.maxParticipants;
   const isCancelled = program?.status === 'cancelled';
-  const isFrozen = !!program?.enrolmentsFrozen;
 
   const handleConfirmOne = async (enrollmentId: string) => {
     await providerService.confirmEnrollment(programId, enrollmentId);
-    toast.success('Enrolment confirmed.');
+    toast.success(t('manageEnrolments.toastConfirmed'));
     await reload();
   };
 
   const handleCancelOne = async (enrollmentId: string, reason: EnrollmentCancellationReason, notes?: string) => {
     await providerService.cancelEnrollment(programId, enrollmentId, reason, notes);
-    toast.success('Enrolment cancelled.');
+    toast.success(t('manageEnrolments.toastCancelled'));
     await reload();
   };
 
   const handleConfirmBulk = async (enrollmentIds: string[]) => {
     const result = await providerService.confirmEnrollmentsBulk(programId, enrollmentIds);
-    toast.success(`Confirmed ${result.confirmedCount} of ${result.requestedCount} selected enrolments.`);
+    toast.success(t('manageEnrolments.toastConfirmedBulk', { confirmed: result.confirmedCount, requested: result.requestedCount }));
     await reload();
   };
 
   const handleCancelBulk = async (enrollmentIds: string[], reason: EnrollmentCancellationReason, notes?: string) => {
     const result = await providerService.cancelEnrollmentsBulk(programId, enrollmentIds, reason, notes);
-    toast.success(`Cancelled ${result.cancelledCount} of ${result.requestedCount} selected enrolments.`);
-    await reload();
-  };
-
-  const handleFreezeEnrollments = async () => {
-    await providerService.freezeProgramEnrollments(programId);
-    toast.success('Enrolments closed and frozen.');
+    toast.success(t('manageEnrolments.toastCancelledBulk', { cancelled: result.cancelledCount, requested: result.requestedCount }));
     await reload();
   };
 
@@ -107,9 +99,7 @@ export default function ManageEnrollmentsView({ programId, onBack }: ManageEnrol
           confirmedCount={confirmedCount}
           cancelledCount={cancelledCount}
           isCancelled={isCancelled}
-          isFrozen={isFrozen}
           onCancelProgram={() => setCancelProgramOpen(true)}
-          onFreezeEnrollments={() => setFreezeOpen(true)}
         />
 
         <StatusBanner
@@ -121,12 +111,6 @@ export default function ManageEnrollmentsView({ programId, onBack }: ManageEnrol
           maxParticipants={program.maxParticipants}
         />
 
-        {isFrozen && !isCancelled && (
-          <div className="rounded-lg border border-blue-500/30 bg-blue-500/10 px-4 py-2.5 text-sm text-blue-400">
-            Enrolments for this program are closed and frozen — no further changes are allowed.
-          </div>
-        )}
-
         <TabBar
           tabs={tabs}
           activeTab={tab}
@@ -137,7 +121,7 @@ export default function ManageEnrollmentsView({ programId, onBack }: ManageEnrol
         {tab === 'enrolments' && (
           <EnrollmentsTable
             enrollments={enrollments}
-            actionsDisabled={isCancelled || isFrozen}
+            actionsDisabled={isCancelled}
             onConfirmOne={handleConfirmOne}
             onCancelOne={handleCancelOne}
             onConfirmBulk={handleConfirmBulk}
@@ -158,12 +142,6 @@ export default function ManageEnrollmentsView({ programId, onBack }: ManageEnrol
         maxParticipants={program.maxParticipants}
         onCancelled={reload}
         onViewDetails={() => setTab('details')}
-      />
-
-      <FreezeEnrollmentsModal
-        isOpen={freezeOpen}
-        onClose={() => setFreezeOpen(false)}
-        onConfirm={handleFreezeEnrollments}
       />
     </div>
   );

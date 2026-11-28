@@ -1071,5 +1071,11 @@
          "invalidPanNumber": "Please enter a valid PAN number.",
          "validationTitle": "Validation Error"
       }
+   },
+   "manageEnrolments": {
+      "toastConfirmed": "Enrolment confirmed.",
+      "toastCancelled": "Enrolment cancelled.",
+      "toastConfirmedBulk": "Confirmed {confirmed} of {requested} selected enrolments.",
+      "toastCancelledBulk": "Cancelled {cancelled} of {requested} selected enrolments."
    }
 }

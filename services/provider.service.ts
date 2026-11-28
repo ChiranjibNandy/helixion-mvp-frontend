@@ -145,11 +145,6 @@ export interface BulkCancelResponse {
   requestedCount: number;
 }
 
-export interface FreezeEnrollmentsResponse {
-  enrolmentsFrozen: boolean;
-  enrolmentsFrozenAt: string | null;
-}
-
 // ─── Provider Service ────────────────────────────────────────────────────────
 
 export const providerService = {
@@ -367,13 +362,6 @@ export const providerService = {
     const response = await api.patch<{ data: BulkCancelResponse }>(
       API.TRAININGPROVIDER.CANCEL_ENROLLMENTS_BULK(programId),
       { enrollmentIds, reason, notes }
-    );
-    return response.data.data;
-  },
-
-  freezeProgramEnrollments: async (programId: string): Promise<FreezeEnrollmentsResponse> => {
-    const response = await api.patch<{ data: FreezeEnrollmentsResponse }>(
-      API.TRAININGPROVIDER.FREEZE_PROGRAM_ENROLLMENTS(programId)
     );
     return response.data.data;
   },
