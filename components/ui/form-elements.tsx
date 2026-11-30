@@ -45,15 +45,15 @@ export const Select = ({ children, defaultValue, className, value, onValueChange
 export const SelectTrigger = ({ children, className, value, isOpen, setIsOpen }: any) => (
     <div 
         onClick={() => setIsOpen(!isOpen)}
-        className={cn("flex h-10 w-full items-center justify-between rounded-lg border border-borderCard bg-bgMain px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-primary/50 cursor-pointer select-none", className)}
+        className={cn("flex h-10 w-full items-center justify-between rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 cursor-pointer select-none", className)}
     >
         <span className="capitalize">{value || children}</span>
         <ChevronDown className="h-4 w-4 opacity-50" />
     </div>
 );
 
-export const SelectContent = ({ children, isOpen, setValue }: any) => isOpen ? (
-    <div className="absolute left-0 right-0 z-50 mt-1 min-w-[8rem] overflow-hidden rounded-md border border-borderCard bg-bgStatCard text-white shadow-md animate-in fade-in-80">
+export const SelectContent = ({ children, className, isOpen, setValue }: any) => isOpen ? (
+    <div className={cn("absolute left-0 right-0 z-50 mt-1 min-w-[8rem] overflow-hidden rounded-md border border-border bg-card text-card-foreground shadow-md animate-in fade-in-80", className)}>
         {React.Children.map(children, (child) => {
             if (React.isValidElement(child)) {
                 return React.cloneElement(child as React.ReactElement<any>, { setValue });
@@ -65,7 +65,7 @@ export const SelectContent = ({ children, isOpen, setValue }: any) => isOpen ? (
 
 export const SelectItem = ({ children, value, setValue }: any) => (
     <div
-        className="relative flex w-full cursor-pointer select-none items-center rounded-sm py-2 px-4 text-sm outline-none hover:bg-white/10"
+        className="relative flex w-full cursor-pointer select-none items-center rounded-sm py-2 px-4 text-sm outline-none text-card-foreground hover:bg-muted"
         onClick={() => setValue(value)}
     >
         {children}

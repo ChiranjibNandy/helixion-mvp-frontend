@@ -69,7 +69,7 @@ export function TravelDetailsForm({
                             value={frequentFlyerNo}
                             onChange={(e) => setFrequentFlyerNo(e.target.value)}
                             placeholder="e.g. 89542566"
-                            className="bg-background border-border text-foreground placeholder:text-muted-foreground"
+                            className="bg-background border-border text-foreground"
                         />
                     </div>
                     <div className="space-y-1.5">
@@ -111,7 +111,7 @@ export function TravelDetailsForm({
                                 setAdvancePaymentRequired(Number(e.target.value))
                             }
                             placeholder="e.g. 20000"
-                            className="bg-background border-border text-foreground placeholder:text-muted-foreground"
+                            className="bg-background border-border text-foreground"
                         />
                     </div>
                 </div>
