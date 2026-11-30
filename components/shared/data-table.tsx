@@ -50,12 +50,12 @@ export function DataTable<T>({
   return (
     <div className={cn("overflow-auto", className)}>
       <Table>
-        <TableHeader className="bg-bgStatCard sticky top-0 z-10">
+        <TableHeader className="bg-muted sticky top-0 z-10">
           <TableRow className="border-none hover:bg-transparent">
             {columns.map((col, index) => (
               <TableHead
                 key={col.key ?? index}
-                className={cn("text-textSidebarMuted text-[10px] font-bold tracking-wider uppercase", col.headerClassName, col.className)}
+                className={cn("text-muted-foreground text-[10px] font-bold tracking-wider uppercase", col.headerClassName, col.className)}
               >
                 {col.header}
               </TableHead>
@@ -75,7 +75,7 @@ export function DataTable<T>({
           ) : data.length === 0 ? (
             <TableRow>
               <TableCell colSpan={columns.length} className={cn(emptyStateClassName, "text-center")}>
-                <p className="text-textSidebarMuted text-sm">{emptyMessage}</p>
+                <p className="text-muted-foreground text-sm">{emptyMessage}</p>
               </TableCell>
             </TableRow>
           ) : (
@@ -89,8 +89,8 @@ export function DataTable<T>({
                     tabIndex={clickable ? 0 : undefined}
                     aria-expanded={clickable ? expanded : undefined}
                     className={cn(
-                      "border-borderCard hover:bg-bgStatCard/60 transition-colors",
-                      clickable && "cursor-pointer hover:bg-bgStatCard/60",
+                      "border-border hover:bg-muted/60 transition-colors",
+                      clickable && "cursor-pointer hover:bg-muted/60",
                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
                       rowClassName ? rowClassName(row) : undefined
                     )}
