@@ -120,7 +120,7 @@ const config: Config = {
       },
 
       boxShadow: {
-        glow: "0 4px 20px var(--primary)",
+        glow: "0 4px 20px color-mix(in srgb, var(--primary) 35%, transparent)",
       },
 
       backgroundImage: {
