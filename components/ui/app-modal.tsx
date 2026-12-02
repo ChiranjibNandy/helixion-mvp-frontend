@@ -138,9 +138,9 @@ export default function AppModal({
 
             {/* DESCRIPTION */}
             {description && (
-              <p className="text-sm text-textSidebar leading-relaxed mb-4">
+              <div className="text-sm text-textSidebar leading-relaxed mb-4">
                 {description}
-              </p>
+              </div>
             )}
 
             {/* SUCCESS STATS */}

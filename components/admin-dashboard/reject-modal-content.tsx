@@ -13,11 +13,11 @@ export function RejectModalContent({
 }: Props) {
     return (
         <div className="flex flex-col gap-4">
-            <div className="rounded-xl bg-white/5 border border-white/8 px-4 py-3">
-                <p className="text-sm font-medium text-white">{name}</p>
-                <p className="text-xs text-white/40 mt-0.5">{email}</p>
+            <div className="rounded-xl bg-muted/50 border border-borderCard px-4 py-3">
+                <p className="text-sm font-medium text-foreground">{name}</p>
+                <p className="text-xs text-textSidebarMuted mt-0.5">{email}</p>
             </div>
-            <p>{t("admin.rejectUser.warning")}</p>
+            <p className="text-sm text-textSecondary">{t("admin.rejectUser.warning")}</p>
         </div>
     );
 }
