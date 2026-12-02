@@ -56,8 +56,14 @@ export default function TabBar({
         {showCancelProgram && (
           <Button
             size="sm"
+            disabled={isFrozen}
             onClick={onCancelProgram}
-            className="bg-red-600 text-white hover:bg-red-500"
+            className={cn(
+              "text-white",
+              isFrozen
+                ? "bg-red-300 text-gray-700 cursor-not-allowed opacity-70"
+                : "bg-red-600 hover:bg-red-500"
+            )}
           >
             {t("programme.cancelProgram")}
           </Button>
