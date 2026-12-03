@@ -48,7 +48,7 @@ export default function EnrollmentProgressTracker({ steps, className }: Enrollme
                                     <span
                                         className={cn(
                                             "text-xs font-semibold leading-tight mb-1.5",
-                                            isCompleted ? "text-accentGreen" : isCurrent ? "text-white" : "text-textSidebarMuted"
+                                            isCompleted ? "text-accentGreen" : isCurrent ? "text-foreground" : "text-muted-foreground"
                                         )}
                                     >
                                         {step.label}
