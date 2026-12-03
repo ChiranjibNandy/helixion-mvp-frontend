@@ -1,7 +1,6 @@
 import { NavSection } from "../types/employee";
 import type { Filters } from '../types/employee-programs';
-import { NAV_LABELS } from "./content";
-import { ROUTES } from "./navigation";
+
 
 export const PAGE_SIZE = 10;
 
