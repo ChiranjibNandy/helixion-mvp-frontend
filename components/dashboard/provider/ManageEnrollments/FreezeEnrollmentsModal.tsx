@@ -189,28 +189,18 @@ export default function FreezeEnrollmentsModal({
             {/* Warning */}
             <div className="mb-4 rounded-lg border border-blue-100 bg-blue-50 p-3">
                <div className="flex gap-2">
-
                   <Info
                      size={19}
                      className="mt-0.5 shrink-0 text-blue-600"
                   />
 
-                  <div className="flex flex-col gap-2 text-xs text-blue-900">
-                     <p>
-                        • {t('programme.enrollments.warnings.noFurtherEnrollments')}
-                     </p>
-
-                     <p>
-                        • {t('programme.enrollments.warnings.existingEnrollments')}
-                     </p>
-
-                     <p>
-                        • {t('programme.enrollments.warnings.cannotBeUndone')}
-                     </p>
-                  </div>
+                  <ul className="flex list-disc flex-col gap-2 pl-4 text-xs text-blue-900">
+                     <li>{t('programme.enrollments.warnings.noFurtherEnrollments')}</li>
+                     <li>{t('programme.enrollments.warnings.existingEnrollments')}</li>
+                     <li>{t('programme.enrollments.warnings.cannotBeUndone')}</li>
+                  </ul>
                </div>
             </div>
-
             {/* API Error */}
             {error && (
                <p className="mb-3 rounded-md bg-red-50 p-2 text-sm text-red-600">
