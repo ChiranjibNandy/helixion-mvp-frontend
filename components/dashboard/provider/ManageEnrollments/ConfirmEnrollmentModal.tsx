@@ -7,6 +7,7 @@ import { CloseButton, IconBadge, InfoBox, ModalError } from '../shared/ModalPrim
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@/components/ui/table';
 import { EnrollmentActionEmployee } from './EnrollmentActionEmployee';
 import { formatDate } from './utils';
+import { t } from '@/lib/i18n';
 
 interface ConfirmEnrollmentModalProps {
   isOpen: boolean;
@@ -34,7 +35,7 @@ export default function ConfirmEnrollmentModal({ isOpen, onClose, employees, onC
       await onConfirm();
       handleClose();
     } catch (err: any) {
-      setError(err?.response?.data?.message ?? 'Could not confirm. Please try again.');
+      setError(err?.response?.data?.message ?? t('manageEnrolments.confirmModal.confirmError'));
     } finally {
       setLoading(false);
     }
@@ -48,7 +49,7 @@ export default function ConfirmEnrollmentModal({ isOpen, onClose, employees, onC
             {isBulk ? <CheckCircle2 size={18} /> : <User size={18} />}
           </IconBadge>
           <h2 className="text-base font-semibold text-gray-900">
-            {isBulk ? 'Confirm Selected Enrolments' : 'Confirm Employee Enrolment'}
+            {isBulk ? t('manageEnrolments.confirmModal.titleBulk') : t('manageEnrolments.confirmModal.titleSingle')}
           </h2>
         </div>
         <CloseButton onClick={handleClose} />
@@ -57,8 +58,8 @@ export default function ConfirmEnrollmentModal({ isOpen, onClose, employees, onC
       <div className="space-y-4">
         <p className="text-sm text-gray-700">
           {isBulk
-            ? `Are you sure you want to confirm the enrolments for the ${employees.length} selected employees?`
-            : 'Are you sure you want to confirm this enrolment?'}
+            ? t('manageEnrolments.confirmModal.bodyBulk', { count: employees.length })
+            : t('manageEnrolments.confirmModal.bodySingle')}
         </p>
 
         {isBulk ? (
@@ -66,11 +67,11 @@ export default function ConfirmEnrollmentModal({ isOpen, onClose, employees, onC
             <Table className="text-sm">
               <TableHeader>
                 <TableRow className="hover:bg-transparent">
-                  <TableHead className="h-auto pb-2 pl-0 pr-2 text-xs text-gray-400">#</TableHead>
-                  <TableHead className="h-auto pb-2 pr-2 text-xs text-gray-400">Employee Name</TableHead>
-                  <TableHead className="h-auto pb-2 pr-2 text-xs text-gray-400">Company Name</TableHead>
-                  <TableHead className="h-auto pb-2 pr-2 text-xs text-gray-400">Designation</TableHead>
-                  <TableHead className="h-auto pb-2 pr-0 text-xs text-gray-400">Nomination Date</TableHead>
+                  <TableHead className="h-auto pb-2 pl-0 pr-2 text-xs text-gray-400">{t('manageEnrolments.confirmModal.columnNumber')}</TableHead>
+                  <TableHead className="h-auto pb-2 pr-2 text-xs text-gray-400">{t('manageEnrolments.confirmModal.columnEmployeeName')}</TableHead>
+                  <TableHead className="h-auto pb-2 pr-2 text-xs text-gray-400">{t('manageEnrolments.confirmModal.columnCompanyName')}</TableHead>
+                  <TableHead className="h-auto pb-2 pr-2 text-xs text-gray-400">{t('manageEnrolments.confirmModal.columnDesignation')}</TableHead>
+                  <TableHead className="h-auto pb-2 pr-0 text-xs text-gray-400">{t('manageEnrolments.confirmModal.columnNominationDate')}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -89,24 +90,24 @@ export default function ConfirmEnrollmentModal({ isOpen, onClose, employees, onC
         ) : (
           <div className="space-y-2 text-sm">
             <div className="flex justify-between">
-              <span className="text-gray-500">Employee Name</span>
+              <span className="text-gray-500">{t('manageEnrolments.confirmModal.columnEmployeeName')}</span>
               <span className="text-gray-900 font-medium">{single?.name}</span>
             </div>
             {single?.company && (
               <div className="flex justify-between">
-                <span className="text-gray-500">Company Name</span>
+                <span className="text-gray-500">{t('manageEnrolments.confirmModal.columnCompanyName')}</span>
                 <span className="text-gray-900 font-medium">{single.company}</span>
               </div>
             )}
             {single?.designation && (
               <div className="flex justify-between">
-                <span className="text-gray-500">Designation</span>
+                <span className="text-gray-500">{t('manageEnrolments.confirmModal.columnDesignation')}</span>
                 <span className="text-gray-900 font-medium">{single.designation}</span>
               </div>
             )}
             {single?.nominationDate && (
               <div className="flex justify-between">
-                <span className="text-gray-500">Nomination Date</span>
+                <span className="text-gray-500">{t('manageEnrolments.confirmModal.columnNominationDate')}</span>
                 <span className="text-gray-900 font-medium">{formatDate(single.nominationDate)}</span>
               </div>
             )}
@@ -116,8 +117,8 @@ export default function ConfirmEnrollmentModal({ isOpen, onClose, employees, onC
         <InfoBox>
           <p className="text-sm text-gray-700 leading-relaxed">
             {isBulk
-              ? 'Confirmation emails will be sent to all selected employees. The nominations will be finalised.'
-              : 'A confirmation email will be sent to the employee and the nomination will be finalised.'}
+              ? t('manageEnrolments.confirmModal.infoBulk')
+              : t('manageEnrolments.confirmModal.infoSingle')}
           </p>
         </InfoBox>
 
@@ -129,7 +130,7 @@ export default function ConfirmEnrollmentModal({ isOpen, onClose, employees, onC
             onClick={handleClose}
             className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50"
           >
-            Cancel
+            {t('manageEnrolments.confirmModal.cancelButton')}
           </button>
           <button
             onClick={handleConfirm}
@@ -137,7 +138,9 @@ export default function ConfirmEnrollmentModal({ isOpen, onClose, employees, onC
             className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-green-600 rounded-lg hover:bg-green-500 disabled:opacity-70"
           >
             {loading && <span className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />}
-            {isBulk ? `Confirm ${employees.length} Enrolments` : 'Confirm Enrolment'}
+            {isBulk
+              ? t('manageEnrolments.confirmModal.confirmButtonBulk', { count: employees.length })
+              : t('manageEnrolments.confirmModal.confirmButtonSingle')}
           </button>
         </div>
       </div>

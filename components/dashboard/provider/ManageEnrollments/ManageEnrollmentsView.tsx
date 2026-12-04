@@ -64,19 +64,19 @@ export default function ManageEnrollmentsView({ programId, onBack }: ManageEnrol
 
   const backButton = (
     <button onClick={onBack} className="inline-flex items-center gap-1 text-sm text-primary hover:underline w-fit">
-      <ChevronLeft size={14} /> Back to Programs
+      <ChevronLeft size={14} /> {t('manageEnrolments.backToPrograms')}
     </button>
   );
 
   if (loading) {
-    return <div className="p-6 text-sm text-textSidebarMuted">Loading…</div>;
+    return <div className="p-6 text-sm text-textSidebarMuted">{t('manageEnrolments.loading')}</div>;
   }
 
   if (!program) {
     return (
       <div className="flex flex-col gap-4 p-6">
         {backButton}
-        <p className="text-sm text-textSidebarMuted">Program not found.</p>
+        <p className="text-sm text-textSidebarMuted">{t('manageEnrolments.programNotFound')}</p>
       </div>
     );
   }

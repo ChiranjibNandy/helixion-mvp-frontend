@@ -1076,6 +1076,31 @@
       "toastConfirmed": "Enrolment confirmed.",
       "toastCancelled": "Enrolment cancelled.",
       "toastConfirmedBulk": "Confirmed {confirmed} of {requested} selected enrolments.",
-      "toastCancelledBulk": "Cancelled {cancelled} of {requested} selected enrolments."
+      "toastCancelledBulk": "Cancelled {cancelled} of {requested} selected enrolments.",
+      "backToPrograms": "Back to Programs",
+      "loading": "Loading…",
+      "programNotFound": "Program not found.",
+      "statusBanner": {
+         "cancelled": "This program has been cancelled.",
+         "belowMinimum": "Below Minimum — only {count} enrolment{plural} received. Minimum required is {min}.",
+         "overEnrolled": "Over Enrolled — {count} enrolments received. Maximum capacity is {max}."
+      },
+      "confirmModal": {
+         "titleBulk": "Confirm Selected Enrolments",
+         "titleSingle": "Confirm Employee Enrolment",
+         "confirmError": "Could not confirm. Please try again.",
+         "bodyBulk": "Are you sure you want to confirm the enrolments for the {count} selected employees?",
+         "bodySingle": "Are you sure you want to confirm this enrolment?",
+         "columnNumber": "#",
+         "columnEmployeeName": "Employee Name",
+         "columnCompanyName": "Company Name",
+         "columnDesignation": "Designation",
+         "columnNominationDate": "Nomination Date",
+         "infoBulk": "Confirmation emails will be sent to all selected employees. The nominations will be finalised.",
+         "infoSingle": "A confirmation email will be sent to the employee and the nomination will be finalised.",
+         "cancelButton": "Cancel",
+         "confirmButtonBulk": "Confirm {count} Enrolments",
+         "confirmButtonSingle": "Confirm Enrolment"
+      }
    }
 }
