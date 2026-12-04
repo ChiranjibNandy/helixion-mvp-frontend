@@ -1,3 +1,5 @@
+import { t } from '@/lib/i18n';
+
 interface StatusBannerProps {
   isCancelled: boolean;
   belowMinimum: boolean;
@@ -17,24 +19,28 @@ export default function StatusBanner({
 }: StatusBannerProps) {
   if (isCancelled) {
     return (
-      <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700">
-        This program has been cancelled.
+      <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-400">
+        {t('manageEnrolments.statusBanner.cancelled')}
       </div>
     );
   }
 
   if (belowMinimum) {
     return (
-      <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-700">
-        Below Minimum — only {activeCount} enrolment{activeCount === 1 ? '' : 's'} received. Minimum required is {minParticipants}.
+      <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-sm text-amber-400">
+        {t('manageEnrolments.statusBanner.belowMinimum', {
+          count: activeCount,
+          plural: activeCount === 1 ? '' : 's',
+          min: minParticipants ?? '-',
+        })}
       </div>
     );
   }
 
   if (overEnrolled) {
     return (
-      <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700">
-        Over Enrolled — {activeCount} enrolments received. Maximum capacity is {maxParticipants}.
+      <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-400">
+        {t('manageEnrolments.statusBanner.overEnrolled', { count: activeCount, max: maxParticipants ?? '-' })}
       </div>
     );
   }
