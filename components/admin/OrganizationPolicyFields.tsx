@@ -24,7 +24,7 @@ function FieldBox({
 }
 
 const fieldInputClass =
-  'w-full bg-transparent text-sm text-foreground placeholder:text-textSidebarMuted outline-none';
+  'w-full bg-transparent text-sm text-foreground placeholder:text-textSidebarMuted/60 outline-none';
 
 interface OrganizationPolicyFieldsProps {
   name: string;

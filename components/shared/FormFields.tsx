@@ -28,7 +28,7 @@ export function TextField({
         placeholder={placeholder}
         disabled={disabled}
         className="w-full bg-surface-muted border border-borderCard rounded-lg px-3.5 py-2.5 text-sm text-foreground
-                   placeholder:text-textSidebarMuted focus:outline-none focus:ring-1 focus:ring-primary
+                   placeholder:text-textSidebarMuted/60 focus:outline-none focus:ring-1 focus:ring-primary
                    disabled:opacity-50 disabled:cursor-not-allowed"
       />
     </div>

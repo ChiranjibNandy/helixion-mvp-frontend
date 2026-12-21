@@ -24,7 +24,7 @@ export function DateInput({ value, placeholder, onChange, className }: DateInput
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full pl-9 pr-2 h-9 rounded-md border border-border bg-background text-foreground placeholder:text-muted-foreground text-[12px] outline-none focus:border-ring"
+        className="w-full pl-9 pr-2 h-9 rounded-md border border-border bg-background text-foreground placeholder:text-muted-foreground/60 text-[12px] outline-none focus:border-ring"
       />
     </div>
   );

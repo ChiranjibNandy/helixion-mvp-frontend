@@ -24,7 +24,7 @@ export default function SearchInput({ value, onChange, placeholder, className, o
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder ?? 'Search...'}
         onKeyDown={onKeyDown}
-        className="w-full pl-9 h-9 rounded-lg border border-borderCard bg-inputBg text-foreground placeholder:text-textSidebarMuted text-[12px] outline-none focus:border-primary"
+        className="w-full pl-9 h-9 rounded-lg border border-borderCard bg-inputBg text-foreground placeholder:text-textSidebarMuted/60 text-[12px] outline-none focus:border-primary"
       />
     </div>
   );
