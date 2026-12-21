@@ -175,6 +175,52 @@
     --sidebar-ring: var(--ring);
   }
 
+  /* Auth palette tokens bridged to shared utility colors used by auth components. */
+  .auth-page {
+    color-scheme: dark;
+    color: var(--auth-text);
+    --auth-bg: #080c18;
+    --auth-surface: #0a0f1e;
+    --auth-surface-muted: #0f1629;
+    --auth-primary: #4f7cff;
+    --auth-primary-dark: #3b5bdb;
+    --auth-border: #1f2937;
+    --auth-border-card: #1a2235;
+    --auth-text: #f5f5f5;
+    --auth-text-muted: #9ca3af;
+    --auth-text-subtle: #6b7280;
+    --auth-input-bg: #111827;
+    --auth-yellow: #facc15;
+    --auth-green: #16a34a;
+    --auth-orange: #f59e0b;
+    --auth-red: #dc2626;
+
+    --background: var(--auth-bg);
+    --foreground: var(--auth-text);
+    --surface: var(--auth-surface);
+    --border: var(--auth-border-card);
+    --input: var(--auth-border);
+    --input-foreground: var(--auth-text);
+    --ring: var(--auth-primary);
+    --primary: var(--auth-primary);
+    --primary-foreground: #ffffff;
+    --primary-dark: var(--auth-primary-dark);
+    --accent-yellow: var(--auth-yellow);
+    --accent-green: var(--auth-green);
+    --accent-orange: var(--auth-orange);
+    --bg-main: var(--auth-bg);
+    --bg-card: var(--auth-surface);
+    --input-bg: var(--auth-input-bg);
+    --border-dark: var(--auth-border);
+    --border-card: var(--auth-border-card);
+    --text-muted: var(--auth-text-muted);
+    --text-sidebar: var(--auth-text-muted);
+    --text-sidebar-muted: var(--auth-text-subtle);
+    --destructive: var(--auth-red);
+    --muted: var(--auth-surface-muted);
+    --muted-foreground: var(--auth-text-subtle);
+  }
+
   * {
     border-color: var(--border);
   }
@@ -210,4 +256,8 @@ input:-webkit-autofill:focus {
   -webkit-box-shadow: 0 0 0 1000px var(--input-bg) inset !important;
   -webkit-text-fill-color: var(--input-foreground) !important;
   caret-color: var(--input-foreground);
+}
+
+.auth-page .shadow-glow {
+  box-shadow: 0 4px 20px rgba(59, 91, 219, 0.35);
 }

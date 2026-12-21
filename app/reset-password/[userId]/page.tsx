@@ -41,7 +41,7 @@ export default function ResetPasswordPage() {
   const strengthColor = getPasswordStrengthColor(passwordStrengthScore);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-bgMain px-4">
+    <div className="auth-page min-h-screen flex items-center justify-center bg-bgMain px-4">
 
       <div className="w-full max-w-md bg-bgCard border border-borderCard rounded-2xl p-7 shadow-xl">
 

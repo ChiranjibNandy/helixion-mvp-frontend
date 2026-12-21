@@ -62,7 +62,7 @@ type AuthSceneProps = {
 
 export default function AuthScene({ marketing, card }: AuthSceneProps) {
   return (
-    <div className="relative min-h-screen flex flex-col font-sans overflow-hidden bg-bgMain">
+    <div className="auth-page relative min-h-screen flex flex-col font-sans overflow-hidden bg-bgMain">
       <div
         className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: "url('/images/auth-skyline.jpg')" }}
